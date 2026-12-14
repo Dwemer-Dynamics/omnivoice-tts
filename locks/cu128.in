@@ -1,0 +1,4 @@
+# OmniVoice keeps PyTorch 2.8 on CUDA 12.8, as requirements_torch_cuda128.txt pins.
+torch==2.8.0
+torchaudio==2.8.0
+-r ../requirements_runtime.txt

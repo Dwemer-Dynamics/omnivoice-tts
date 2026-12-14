@@ -1,0 +1,23 @@
+# Checks that the uv lock DwemerDistro installs from still resolves. OmniVoice needs CUDA, so the smoke test runs on DwemerDistro.
+name: Locked install
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  locked-install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv (the version DwemerDistro Core pins)
+        run: python3 -m pip install --quiet 'uv==0.13.15'
+      - name: Resolve the lock without installing
+        run: |
+          uv python install 3.11
+          uv venv --quiet --python 3.11 /tmp/check
+          uv pip install --dry-run --quiet --python /tmp/check/bin/python --require-hashes --torch-backend cu128 -r locks/cu128.txt
