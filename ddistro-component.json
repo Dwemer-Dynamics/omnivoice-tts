@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "omnivoice",
+  "name": "Multilingual OmniVoice TTS",
+  "python": "3.11",
+  "venv": "venv",
+  "variants": {
+    "cu128": {"lock": "locks/cu128.txt"}
+  },
+  "modes": {
+    "gpu": {"start": "start-gpu.sh", "variants": ["cu128"]}
+  },
+  "default_mode": {"gpu": "gpu", "cpu": "gpu"},
+  "post_install": ["scripts/ddistro_post_install.py"],
+  "smoke": ["scripts/ddistro_smoke.py"],
+  "port": 8021,
+  "health": "/health",
+  "web_link": {"name": "OmniVoice", "target": "web"},
+  "data": ["voices", "reports", "model_cache", "config.json"]
+}
