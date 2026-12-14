@@ -90,7 +90,7 @@ Expected JSON:
 {
   "text": "Hello.",
   "speaker_wav": "malenord",
-  "language": "sk"
+  "language": "en"
 }
 ```
 

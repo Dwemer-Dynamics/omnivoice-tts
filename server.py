@@ -566,7 +566,7 @@ class RuntimeState:
         requested_active = (
             self.active_language.id
             if self.active_language is not None
-            else str(self.config.get("active_language", "sk"))
+            else str(self.config.get("active_language", "en"))
         )
         try:
             active = resolve_profile(requested_active, PROFILES_DIR, profiles)

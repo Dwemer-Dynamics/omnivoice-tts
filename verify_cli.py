@@ -125,7 +125,7 @@ def post_tts(base_url: str, text: str, voice: str, language: str, endpoint: str 
 def active_language_id() -> str:
     profiles = load_profiles(PROFILES_DIR)
     config = load_runtime_config(CONFIG_PATH)
-    return resolve_profile(str(config.get("active_language", "sk")), PROFILES_DIR, profiles).id
+    return resolve_profile(str(config.get("active_language", "en")), PROFILES_DIR, profiles).id
 
 
 def check_doctor() -> VerifyCheck:
@@ -724,8 +724,8 @@ def check_dwemer_sites() -> VerifyCheck:
         return VerifyCheck("dwemer_sites", "fail", "php executable not found")
 
     targets = [
-        ("CHIM / Skyrim", HERIKA_STYLE_PHP_SMOKE, ["/var/www/html/HerikaServer", "HERIKA_NAME", "malenord", "sk"]),
-        ("Dialectic / Fallout NV", HERIKA_STYLE_PHP_SMOKE, ["/var/www/html/DialecticServer", "DIALECTIC_NAME", "default_male", "sk"]),
+        ("CHIM / Skyrim", HERIKA_STYLE_PHP_SMOKE, ["/var/www/html/HerikaServer", "HERIKA_NAME", "malenord", "en"]),
+        ("Dialectic / Fallout NV", HERIKA_STYLE_PHP_SMOKE, ["/var/www/html/DialecticServer", "DIALECTIC_NAME", "default_male", "en"]),
         ("STOBE / Kenshi", STOBE_PHP_SMOKE, []),
     ]
     results: list[dict[str, Any]] = []

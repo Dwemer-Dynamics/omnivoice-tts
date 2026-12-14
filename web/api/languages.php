@@ -42,6 +42,6 @@ $config = read_json_file($root . '/config.json') ?: [];
 
 json_response([
     'ok' => true,
-    'active_language' => (string)($config['active_language'] ?? 'sk'),
+    'active_language' => (string)($config['active_language'] ?? 'en'),
     'profiles' => $profiles,
 ]);

@@ -34,7 +34,7 @@ def configured_source_path() -> Path:
 
 def parse_args() -> argparse.Namespace:
     config = load_runtime_config(DEFAULT_CONFIG)
-    active_language = str(config.get("active_language", "sk"))
+    active_language = str(config.get("active_language", "en"))
 
     parser = argparse.ArgumentParser(
         description=(

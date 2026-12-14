@@ -1,5 +1,5 @@
 {
-  "active_language": "sk",
+  "active_language": "en",
   "honor_request_language": false,
   "model_id": "k2-fsa/OmniVoice",
   "device": "cuda:0",
