@@ -125,7 +125,7 @@ def reset_derived_calibration(profile_dir: Path) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     config = load_runtime_config(DEFAULT_CONFIG)
-    active_language = str(config.get("active_language", "sk"))
+    active_language = str(config.get("active_language", "en"))
 
     parser = argparse.ArgumentParser(
         description=(

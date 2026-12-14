@@ -80,18 +80,18 @@ def verify_uninstall_preserves_voices(python: str) -> None:
         copy_component_files(root, COPY_FOR_UNINSTALL)
         (root / "venv").mkdir()
         (root / "start.sh").write_text("#!/bin/sh\n", encoding="utf-8")
-        for folder in ("voices/sk/femalenord", "reports/sk", "diagnostics", "logs"):
+        for folder in ("voices/en/femalenord", "reports/en", "diagnostics", "logs"):
             (root / folder).mkdir(parents=True, exist_ok=True)
-        (root / "voices/sk/femalenord/reference.wav").write_bytes(b"RIFFsentinel")
-        (root / "reports/sk/library_audit.json").write_text("{}\n", encoding="utf-8")
+        (root / "voices/en/femalenord/reference.wav").write_bytes(b"RIFFsentinel")
+        (root / "reports/en/library_audit.json").write_text("{}\n", encoding="utf-8")
         (root / "diagnostics/latest.json").write_text("{}\n", encoding="utf-8")
 
         result = run([python, "omnivoice_cli.py", "uninstall", "--yes"], root)
         assert_condition(result.returncode == 0, f"uninstall failed: {result.stderr}{result.stdout}")
         assert_condition(not (root / "venv").exists(), "uninstall did not remove venv")
         assert_condition(not (root / "start.sh").exists(), "uninstall did not remove start.sh")
-        assert_condition((root / "voices/sk/femalenord/reference.wav").is_file(), "uninstall removed voices without --remove-voices")
-        assert_condition((root / "reports/sk/library_audit.json").is_file(), "uninstall removed reports without --remove-voices")
+        assert_condition((root / "voices/en/femalenord/reference.wav").is_file(), "uninstall removed voices without --remove-voices")
+        assert_condition((root / "reports/en/library_audit.json").is_file(), "uninstall removed reports without --remove-voices")
         assert_condition((root / "diagnostics/latest.json").is_file(), "uninstall removed diagnostics without --remove-voices")
 
 
@@ -101,15 +101,15 @@ def verify_uninstall_remove_voices(python: str) -> None:
         copy_component_files(root, COPY_FOR_UNINSTALL)
         (root / "venv").mkdir()
         (root / "start.sh").write_text("#!/bin/sh\n", encoding="utf-8")
-        for folder in ("voices/sk/femalenord", "reports/sk", "diagnostics", "logs"):
+        for folder in ("voices/en/femalenord", "reports/en", "diagnostics", "logs"):
             (root / folder).mkdir(parents=True, exist_ok=True)
-        (root / "voices/sk/femalenord/reference.wav").write_bytes(b"RIFFsentinel")
+        (root / "voices/en/femalenord/reference.wav").write_bytes(b"RIFFsentinel")
 
         result = run([python, "omnivoice_cli.py", "uninstall", "--yes", "--remove-voices"], root)
         assert_condition(result.returncode == 0, f"uninstall --remove-voices failed: {result.stderr}{result.stdout}")
         assert_condition(not (root / "venv").exists(), "uninstall --remove-voices did not remove venv")
         assert_condition(not (root / "start.sh").exists(), "uninstall --remove-voices did not remove start.sh")
-        assert_condition(not (root / "voices/sk/femalenord/reference.wav").exists(), "uninstall --remove-voices kept old voice file")
+        assert_condition(not (root / "voices/en/femalenord/reference.wav").exists(), "uninstall --remove-voices kept old voice file")
         for folder in ("voices", "reports", "logs", "diagnostics"):
             assert_condition((root / folder).is_dir(), f"uninstall did not recreate {folder}")
 
@@ -144,16 +144,16 @@ def write_fixture_wav(path: Path) -> None:
 
 
 def create_runtime_ready_voice(root: Path) -> None:
-    voice_dir = root / "voices" / "sk" / "codex_export_voice"
+    voice_dir = root / "voices" / "en" / "codex_export_voice"
     write_fixture_wav(voice_dir / "reference.wav")
     (voice_dir / "reference.txt").write_text("Export verification reference.\n", encoding="utf-8")
     (voice_dir / "voice.json").write_text(
         json.dumps(
             {
-                "language_profile_id": "sk",
+                "language_profile_id": "en",
                 "calibration": {
                     "status": "auto_master_selected",
-                    "language_profile_id": "sk",
+                    "language_profile_id": "en",
                 },
             },
             indent=2,
@@ -182,7 +182,7 @@ def verify_export_safety(python: str) -> None:
 
         for target, target_dir in targets.items():
             result = run(
-                [python, "omnivoice_cli.py", "export", "--language", "sk", "--target", target, "--voice", "codex_export_voice"],
+                [python, "omnivoice_cli.py", "export", "--language", "en", "--target", target, "--voice", "codex_export_voice"],
                 root,
                 env,
             )
@@ -197,7 +197,7 @@ def verify_export_safety(python: str) -> None:
             assert_condition("WARNING:" in result.stderr, f"{target} export warning was not printed")
 
             rerun = run(
-                [python, "omnivoice_cli.py", "export", "--language", "sk", "--target", target, "--voice", "codex_export_voice"],
+                [python, "omnivoice_cli.py", "export", "--language", "en", "--target", target, "--voice", "codex_export_voice"],
                 root,
                 env,
             )
@@ -206,7 +206,7 @@ def verify_export_safety(python: str) -> None:
             exported.write_text("custom user voice\n", encoding="utf-8")
             manifest.unlink()
             refused = run(
-                [python, "omnivoice_cli.py", "export", "--language", "sk", "--target", target, "--voice", "codex_export_voice"],
+                [python, "omnivoice_cli.py", "export", "--language", "en", "--target", target, "--voice", "codex_export_voice"],
                 root,
                 env,
             )
@@ -214,7 +214,7 @@ def verify_export_safety(python: str) -> None:
             assert_condition("refusing to overwrite" in refused.stderr, f"{target} refusal message missing")
 
             forced = run(
-                [python, "omnivoice_cli.py", "export", "--language", "sk", "--target", target, "--voice", "codex_export_voice", "--force"],
+                [python, "omnivoice_cli.py", "export", "--language", "en", "--target", target, "--voice", "codex_export_voice", "--force"],
                 root,
                 env,
             )
@@ -222,7 +222,7 @@ def verify_export_safety(python: str) -> None:
 
         zip_path = Path(tmp) / "voices.zip"
         zip_result = run(
-            [python, "omnivoice_cli.py", "export", "--language", "sk", "--target", "zip", "--output", str(zip_path)],
+            [python, "omnivoice_cli.py", "export", "--language", "en", "--target", "zip", "--output", str(zip_path)],
             root,
         )
         assert_condition(zip_result.returncode == 0, f"zip export failed: {zip_result.stderr}{zip_result.stdout}")

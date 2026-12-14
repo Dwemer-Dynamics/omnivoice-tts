@@ -263,7 +263,7 @@ def check_active_language() -> list[CheckResult]:
     try:
         profiles = load_profiles(PROFILES_DIR)
         config = load_runtime_config(CONFIG_PATH)
-        active = resolve_profile(str(config.get("active_language", "sk")), PROFILES_DIR, profiles)
+        active = resolve_profile(str(config.get("active_language", "en")), PROFILES_DIR, profiles)
         voice_count = count_runtime_ready(VOICES_ROOT / active.id, active.id)
         return [
             CheckResult("active_language", "ok", f"{active.id} ({active.display_name})"),

@@ -232,7 +232,7 @@ def main() -> int:
         return 0
 
     if args.command == "list":
-        active = str(config.get("active_language", "sk")).casefold()
+        active = str(config.get("active_language", "en")).casefold()
         for profile in sorted(profiles.values(), key=lambda item: item.id):
             marker = "*" if profile.id == active else " "
             print(
@@ -256,7 +256,7 @@ def main() -> int:
     if args.command == "show":
         try:
             profile = resolve_profile(
-                str(config.get("active_language", "sk")), PROFILES_DIR, profiles
+                str(config.get("active_language", "en")), PROFILES_DIR, profiles
             )
         except KeyError as exc:
             print(f"ERROR: {exc}", file=sys.stderr)

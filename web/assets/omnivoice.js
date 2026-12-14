@@ -1,7 +1,7 @@
 const state = {
   status: null,
   languages: null,
-  activeLanguage: "sk",
+  activeLanguage: "en",
 };
 
 const $ = (id) => document.getElementById(id);
@@ -48,7 +48,7 @@ function profileById(id) {
 
 function currentLanguage() {
   const select = $("profileSelect");
-  return select?.value || state.activeLanguage || profiles()[0]?.id || "sk";
+  return select?.value || state.activeLanguage || profiles()[0]?.id || "en";
 }
 
 function currentProfile() {

@@ -5,7 +5,7 @@ require_once __DIR__ . '/../lib/common.php';
 
 $root = omnivoice_root();
 $config = read_json_file($root . '/config.json') ?: [];
-$language = safe_token((string)($_GET['language'] ?? ($config['active_language'] ?? 'sk')), 'language');
+$language = safe_token((string)($_GET['language'] ?? ($config['active_language'] ?? 'en')), 'language');
 $refresh = (string)($_GET['refresh'] ?? '') === '1';
 
 $result = null;

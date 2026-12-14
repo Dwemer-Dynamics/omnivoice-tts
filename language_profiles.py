@@ -202,7 +202,7 @@ def load_runtime_config(config_path: Path) -> dict[str, Any]:
     config_path = config_path.expanduser().resolve()
     if not config_path.is_file():
         return {
-            "active_language": "sk",
+            "active_language": "en",
             "honor_request_language": False,
             "model_id": "k2-fsa/OmniVoice",
             "device": "cuda:0",
