@@ -65,6 +65,8 @@ Web panel: http://127.0.0.1/OmniVoice/
 8. Build full selected-language CHIM library
 9. Export voices to another TTS engine
 10. Uninstall runtime (preserve voices)
+11. Start with DwemerDistro
+12. Do not start with DwemerDistro (stops it now)
 0. Exit
 
 EOF
@@ -78,6 +80,11 @@ EOF
     case "$selection" in
         1)
             python omnivoice_cli.py doctor
+            if [ -e "$REPO_DIR/start.sh" ]; then
+                echo "Starts with DwemerDistro: yes"
+            else
+                echo "Starts with DwemerDistro: no"
+            fi
             if port_in_use; then
                 if omnivoice_healthy; then
                     echo "Port $PORT: in use by healthy OmniVoice"
@@ -165,6 +172,20 @@ EOF
             else
                 python omnivoice_cli.py uninstall
             fi
+            read -r -p "Press ENTER to continue." _
+            ;;
+        11)
+            rm -f "$REPO_DIR/.disabled"
+            ln -sfn start-gpu.sh "$REPO_DIR/start.sh"
+            echo "[OK] OmniVoice will start with DwemerDistro."
+            read -r -p "Press ENTER to continue." _
+            ;;
+        12)
+            # .disabled keeps it off when an update or DwemerDistro start would otherwise relink start.sh.
+            touch "$REPO_DIR/.disabled"
+            rm -f "$REPO_DIR/start.sh"
+            pkill -f "$REPO_DIR/omnivoice_cli.py server" || true
+            echo "[OK] OmniVoice stopped and will not start with DwemerDistro."
             read -r -p "Press ENTER to continue." _
             ;;
         0)
