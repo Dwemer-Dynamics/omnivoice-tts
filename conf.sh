@@ -79,12 +79,12 @@ EOF
 
     case "$selection" in
         1)
-            python omnivoice_cli.py doctor
             if [ -e "$REPO_DIR/start.sh" ]; then
                 echo "Starts with DwemerDistro: yes"
             else
                 echo "Starts with DwemerDistro: no"
             fi
+            python omnivoice_cli.py doctor
             if port_in_use; then
                 if omnivoice_healthy; then
                     echo "Port $PORT: in use by healthy OmniVoice"
@@ -184,7 +184,9 @@ EOF
             # .disabled keeps it off when an update or DwemerDistro start would otherwise relink start.sh.
             touch "$REPO_DIR/.disabled"
             rm -f "$REPO_DIR/start.sh"
+            # The CLI server is a small parent; the uvicorn child it spawns holds the model memory.
             pkill -f "$REPO_DIR/omnivoice_cli.py server" || true
+            pkill -f "$VENV_DIR/bin/python -m uvicorn server:app" || true
             echo "[OK] OmniVoice stopped and will not start with DwemerDistro."
             read -r -p "Press ENTER to continue." _
             ;;
