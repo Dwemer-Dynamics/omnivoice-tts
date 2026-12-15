@@ -78,7 +78,8 @@ The installer creates:
 /home/dwemer/omnivoice-tts/start.sh
 ```
 
-Disable or remove it through the DwemerDistro component installer/manager.
+To turn startup off or back on, open OmniVoice's Configure menu in DwemerDistro and choose
+**Do not start with DwemerDistro** or **Start with DwemerDistro**. Turning it off also stops it.
 
 ## Build One CHIM Voice
 
